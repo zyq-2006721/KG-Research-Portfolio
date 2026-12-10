@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Paper PDFs
+*.pdf
+
+# Private Research
+analysis/
+knowledge/09-Research-Ideas/
+
+# Experimental Files
+baselines/
+data/
+experiments/
+models/
+results/
+
+# Model Checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Training Logs
+*.log
+
+# Python Environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE Configuration
+.vscode/
+.idea/
+
+# Sensitive Information
+.env
+.env.*
