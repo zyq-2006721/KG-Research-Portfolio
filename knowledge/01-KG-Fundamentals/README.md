@@ -30,9 +30,9 @@
 
 假设查询为：
 
-$$
+```math
 (h,r,?)
-$$
+```
 
 模型需要从候选实体集合中预测正确的尾实体。
 
@@ -54,12 +54,12 @@ MR（Mean Rank）表示所有预测任务中正确实体排名的平均值。
 
 ### 2.2 Mathematical Formula
 
-$$
+```math
 \mathrm{MR}
 =
 \frac{1}{N}
 \sum_{i=1}^{N}r_i
-$$
+```
 
 其中：
 
@@ -72,9 +72,9 @@ $$
 
 因此：
 
-$$
+```math
 \mathrm{MR}\downarrow
-$$
+```
 
 MR 的最优值为 1，即所有正确答案均排名第一。
 
@@ -100,13 +100,13 @@ MRR（Mean Reciprocal Rank）表示所有正确实体排名倒数的平均值。
 
 ### 3.2 Mathematical Formula
 
-$$
+```math
 \mathrm{MRR}
 =
 \frac{1}{N}
 \sum_{i=1}^{N}
 \frac{1}{r_i}
-$$
+```
 
 其中：
 
@@ -130,15 +130,15 @@ $$
 
 因此：
 
-$$
+```math
 \mathrm{MRR}\uparrow
-$$
+```
 
 MRR 的取值范围为：
 
-$$
+```math
 0 < \mathrm{MRR} \leq 1
-$$
+```
 
 ### 3.4 Advantages and Limitations
 
@@ -156,11 +156,11 @@ $$
 > [!IMPORTANT]
 > MRR 并不是 MR 的倒数。
 
-$$
+```math
 \mathrm{MRR}
 \neq
 \frac{1}{\mathrm{MR}}
-$$
+```
 
 MRR 是先对每个排名取倒数，再计算平均值。
 
@@ -174,24 +174,24 @@ Hits@K 表示正确实体排名进入前 K 名的预测任务比例。
 
 ### 4.2 Mathematical Formula
 
-$$
+```math
 \mathrm{Hits@K}
 =
 \frac{1}{N}
 \sum_{i=1}^{N}
 \mathbb{1}(r_i\leq K)
-$$
+```
 
 其中，指示函数为：
 
-$$
+```math
 \mathbb{1}(r_i\leq K)
 =
 \begin{cases}
 1, & r_i\leq K \\
 0, & r_i>K
 \end{cases}
-$$
+```
 
 ### 4.3 Common Metrics
 
@@ -203,15 +203,15 @@ $$
 
 其取值范围为：
 
-$$
+```math
 0\leq\mathrm{Hits@K}\leq1
-$$
+```
 
 因此：
 
-$$
+```math
 \mathrm{Hits@K}\uparrow
-$$
+```
 
 ### 4.4 Advantages and Limitations
 
@@ -242,18 +242,18 @@ $$
 
 ### 5.1 Calculate MR
 
-$$
+```math
 \begin{aligned}
 \mathrm{MR}
 &=
 \frac{1+2+3+10+100}{5}\\
 &=23.2
 \end{aligned}
-$$
+```
 
 ### 5.2 Calculate MRR
 
-$$
+```math
 \begin{aligned}
 \mathrm{MRR}
 &=
@@ -264,30 +264,30 @@ $$
 \right)\\
 &\approx0.3887
 \end{aligned}
-$$
+```
 
 ### 5.3 Calculate Hits@K
 
-$$
+```math
 \mathrm{Hits@1}
 =
 \frac{1}{5}
 =0.2
-$$
+```
 
-$$
+```math
 \mathrm{Hits@3}
 =
 \frac{3}{5}
 =0.6
-$$
+```
 
-$$
+```math
 \mathrm{Hits@10}
 =
 \frac{4}{5}
 =0.8
-$$
+```
 
 ### 5.4 Final Results
 
@@ -366,9 +366,9 @@ C 和 D 可能被错误地视为与 B 竞争的负样本。
 
 Raw Ranking：
 
-$$
+```math
 r_{\mathrm{raw}}=4
-$$
+```
 
 Filtered Ranking 会从候选实体中排除
 除当前预测目标之外的其他已知真实答案。
@@ -380,9 +380,9 @@ Filtered Ranking 会从候选实体中排除
 
 因此：
 
-$$
+```math
 r_{\mathrm{filtered}}=2
-$$
+```
 
 ### 7.3 Purpose
 

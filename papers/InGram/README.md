@@ -38,9 +38,9 @@ InGram 通过对亲和度进行全局排序和等级划分，
 
 #### 2. 分桶计算
 
-$$
+```math
 s(i,j)= \left\lceil \frac{\mathrm{rank}(a_{ij})\times B} {\mathrm{nnz}(A)} \right\rceil
-$$
+```
 
 其中：
 
@@ -56,15 +56,15 @@ $$
 
 为每个桶设置可学习的偏置参数：
 
-$$
+```math
 c_1,c_2,\ldots,c_B
-$$
+```
 
 将对应的偏置加入关系级注意力计算：
 
-$$
+```math
 \alpha_{ij}^{(l)} = \mathrm{Softmax}_j \left( e_{ij}^{(l)}+c_{s(i,j)}^{(l)} \right)
-$$
+```
 
 亲和度提供关系之间的结构关联信息，
 桶偏置决定模型如何利用不同等级的亲和度信息。
@@ -135,9 +135,9 @@ Potential Improvement：
 
 可以尝试使用连续的可学习函数代替离散分桶：
 
-$$
+```math
 \alpha_{ij} = \mathrm{Softmax}_j \left(e_{ij}+g_{\theta}(a_{ij})\right)
-$$
+```
 
 通过对照实验分析连续亲和度建模与离散分桶机制
 对跨图谱泛化性能的影响。
@@ -155,19 +155,19 @@ $$
 
 在每个 Epoch 开始时，将训练图谱中的三元组重新划分为事实集与监督集。
 
-$$
+```math
 \mathcal{E}_{tr}=\mathcal{F}_{tr}\cup\mathcal{T}_{tr}
-$$
+```
 
-$$
+```math
 \mathcal{F}_{tr}\cap\mathcal{T}_{tr}=\varnothing
-$$
+```
 
 划分比例为：
 
-$$
+```math
 |\mathcal{F}_{tr}|:|\mathcal{T}_{tr}|=3:1
-$$
+```
 
 - $\mathcal{F}_{tr}$：用于构建关系图、生成实体和关系表示。
 - $\mathcal{T}_{tr}$：用于三元组评分、负采样及损失计算。
@@ -189,23 +189,23 @@ $$
 
 在每个 Epoch 开始时，使用 Xavier 初始化重新生成实体和关系的初始特征向量。
 
-$$
+```math
 x_k \leftarrow \mathrm{XavierInit}()
-$$
+```
 
-$$
+```math
 \hat{x}_i \leftarrow \mathrm{XavierInit}()
-$$
+```
 
 通过可学习矩阵进行线性变换：
 
-$$
+```math
 z_k^{(0)}=Hx_k
-$$
+```
 
-$$
+```math
 h_i^{(0)}=\hat{H}\hat{x}_i
-$$
+```
 
 其中：
 
@@ -260,15 +260,15 @@ flowchart TD
 
 所有数据集均满足训练实体与推理实体互不相交：
 
-$$
+```math
 V_{tr}\cap V_{inf}=\varnothing
-$$
+```
 
 对于全归纳场景，还满足：
 
-$$
+```math
 R_{tr}\cap R_{inf}=\varnothing
-$$
+```
 
 注意：数据集名称中的百分比表示涉及新关系的三元组比例，而不是新关系类型的数量占比。
 
@@ -293,15 +293,15 @@ $$
 
 **MR（Mean Rank）**
 
-$$
+```math
 MR=\frac{1}{N}\sum_{i=1}^{N}rank_i
-$$
+```
 
 **MRR（Mean Reciprocal Rank）**
 
-$$
+```math
 MRR=\frac{1}{N}\sum_{i=1}^{N}\frac{1}{rank_i}
-$$
+```
 
 **Hits@K**
 
@@ -355,13 +355,13 @@ InGram 更侧重于学习可迁移的关系表示生成机制，因此在未知�
 
 实验条件：
 
-$$
+```math
 V_{tr}\cap V_{inf}=\varnothing
-$$
+```
 
-$$
+```math
 R_{inf}\subseteq R_{tr}
-$$
+```
 
 即实体全部未知，但关系全部已知。
 
@@ -407,21 +407,21 @@ InGram 不仅能够处理未知关系，在传统的归纳式链接预测场景�
 
 注意力聚合：
 
-$$
+```math
 h_i'=\sigma\left( \sum_{j\in N_i}\alpha_{ij}Wh_j \right)
-$$
+```
 
 平均聚合：
 
-$$
+```math
 h_i'=\sigma\left( \frac{1}{|N_i|} \sum_{j\in N_i}Wh_j \right)
-$$
+```
 
 求和聚合：
 
-$$
+```math
 h_i'=\sigma\left( \sum_{j\in N_i}Wh_j \right)
-$$
+```
 
 上述公式为简化表示。
 
@@ -435,15 +435,15 @@ $$
 
 原始模型通过相邻关系向量的平均聚合生成自环关系表示：
 
-$$
+```math
 \bar{z}_i=\frac{1}{n}\sum_{k=1}^{n}z_k
-$$
+```
 
 消融实验将其替换为独立的可学习自环向量：
 
-$$
+```math
 \bar{z}_i=z_{\mathrm{self}}
-$$
+```
 
 **实验结论：**
 
@@ -453,13 +453,13 @@ $$
 
 不同邻居关系的重要程度可能不同，可以尝试使用加权聚合代替平均聚合：
 
-$$
+```math
 \bar{z}_i=\sum_{k=1}^{n}\omega_{ik}z_k
-$$
+```
 
-$$
+```math
 \sum_{k=1}^{n}\omega_{ik}=1
-$$
+```
 
 需要独立设计权重计算机制，避免与后续实体级注意力产生循环依赖。
 
@@ -469,17 +469,17 @@ $$
 
 原始模型在每个 Epoch 重新划分事实集与监督集：
 
-$$
+```math
 \mathcal{E}_{tr} =\mathcal{F}_{tr}^{(e)} \cup\mathcal{T}_{tr}^{(e)}
-$$
+```
 
 消融实验中固定划分结果，不再重新构建不同的事实集。
 
 NL-100 的 MRR 变化：
 
-$$
+```math
 0.309\rightarrow0.234
-$$
+```
 
 **实验结论：**
 
@@ -503,23 +503,23 @@ $$
 
 原始关系级注意力计算：
 
-$$
+```math
 \alpha_{ij} =\mathrm{Softmax}_j \left(e_{ij}+c_{s(i,j)}\right)
-$$
+```
 
 将分桶数量设置为：
 
-$$
+```math
 B=1
-$$
+```
 
 所有关系对使用相同的偏置参数。
 
 由于 Softmax 对统一的加法偏置不敏感：
 
-$$
+```math
 \mathrm{Softmax}(x+c) =\mathrm{Softmax}(x)
-$$
+```
 
 因此消除了亲和度等级对注意力权重的直接影响，但仍然保留关系图的连接结构。
 
@@ -535,15 +535,15 @@ $$
 
 对于分桶数量：
 
-$$
+```math
 B=10
-$$
+```
 
 模型学习对应的偏置参数：
 
-$$
+```math
 c_1,c_2,\ldots,c_{10}
-$$
+```
 
 根据分桶规则：
 
@@ -555,9 +555,9 @@ $$
 
 作者还比较了不同分桶数量：
 
-$$
+```math
 B\in\{1,5,10\}
-$$
+```
 
 其中 B=10 在论文的实验设置下表现最好。
 
@@ -746,15 +746,15 @@ InGram 主要依赖知识图谱的结构信息生成关系与实体表示，
 
 原始初始化方式：
 
-$$
+```math
 z_i^{(0)}=Hx_i
-$$
+```
 
 改进后的初始化方式：
 
-$$
+```math
 z_i^{(0)}=H[x_i\|s_i]
-$$
+```
 
 其中：
 
@@ -768,15 +768,15 @@ $$
 
 原始注意力计算：
 
-$$
+```math
 \alpha_{ij}^{(l)} = \mathrm{Softmax}_j \left(e_{ij}^{(l)}+c_{s(i,j)}^{(l)}\right)
-$$
+```
 
 可以尝试引入语义关联分数：
 
-$$
+```math
 \alpha_{ij}^{(l)} = \mathrm{Softmax}_j \left( e_{ij}^{(l)} +c_{s(i,j)}^{(l)} +\lambda q_{ij} \right)
-$$
+```
 
 其中：
 
@@ -819,9 +819,9 @@ InGram 可以处理训练阶段未出现的实体和关系，
 
 可以将其描述为结构分布偏移：
 
-$$
+```math
 P_{\mathrm{train}}(G) \neq P_{\mathrm{test}}(G)
-$$
+```
 
 亲和度分桶可以缓解亲和度数值尺度的差异，
 但无法保证消除所有结构分布偏移。
@@ -883,15 +883,15 @@ Noisy Triples
 
 在原始注意力机制的基础上增加门控系数：
 
-$$
+```math
 g_{ij} = \mathrm{Sigmoid} \left(f_{\theta}(z_i,z_j,a_{ij})\right)
-$$
+```
 
 消息聚合方式：
 
-$$
+```math
 z_i^{(l+1)} = \sigma \left( \sum_{j\in N_i} \alpha_{ij}^{(l)} g_{ij}^{(l)} W^{(l)}z_j^{(l)} \right)
-$$
+```
 
 其中：
 
@@ -905,19 +905,19 @@ $$
 
 原始自环关系表示：
 
-$$
+```math
 \bar{z}_i=\frac{1}{n}\sum_{k=1}^{n}z_k
-$$
+```
 
 尝试使用加权聚合：
 
-$$
+```math
 \bar{z}_i=\sum_{k=1}^{n}\omega_{ik}z_k
-$$
+```
 
-$$
+```math
 \sum_{k=1}^{n}\omega_{ik}=1
-$$
+```
 
 降低低价值关系对自环表示的潜在影响。
 
@@ -1346,10 +1346,10 @@ xychart-beta
 根据验证集 MRR 选择最优模型，
 而不是直接选择最后一轮训练得到的模型。
 
-$$
+```math
 e^*=\mathrm{argmax}_{e\in E_{\mathrm{val}}}
 \mathrm{MRR}_{\mathrm{val}}(e)
-$$
+```
 
 其中：
 
@@ -1358,13 +1358,13 @@ $$
 
 本次实验：
 
-$$
+```math
 e^*=5000
-$$
+```
 
-$$
+```math
 \mathrm{MRR}_{\mathrm{val}}=0.321
-$$
+```
 
 因此选择第5000轮保存的模型检查点进行独立测试。
 
